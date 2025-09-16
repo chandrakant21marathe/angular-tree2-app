@@ -1,0 +1,18 @@
+<ul>
+  <li>
+    
+    <span *ngIf="isRoot">{{ root }}</span>
+    
+    <span *ngIf="!isRoot">- {{ root }}</span>
+
+    <ul *ngIf="hasChildren(root)">
+      <ng-container *ngFor="let child of tree[root]">
+        <app-tree 
+          [tree]="tree" 
+          [root]="child" 
+          [isRoot]="false">
+        </app-tree>
+      </ng-container>
+    </ul>
+  </li>
+</ul>
